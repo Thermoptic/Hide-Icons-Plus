@@ -2,15 +2,25 @@
   <img src="IconDesign/monitor_salmon_64x64_4x.png" alt="Hide Icons Plus" width="256" height="256">
 </p>
 
-# Hide Icons Plus 
+<h1 align="center">Hide Icons Plus</h1>
 
-[![Latest Version](https://img.shields.io/github/v/release/Thermoptic/Hide-Icons-Plus?label=Latest%20Version&style=flat-square&color=8b5cf6)](https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Thermoptic/Hide-Icons-Plus/total.svg?style=flat-square&color=8b5cf6&label=Downloads)](https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest)
-[![License](https://img.shields.io/github/license/Thermoptic/Hide-Icons-Plus?style=flat-square&color=8b5cf6)](LICENSE.txt)
+<p align="center">
+  <a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest"><img src="https://img.shields.io/github/v/release/Thermoptic/Hide-Icons-Plus?label=Latest%20Version&style=flat-square&color=8b5cf6" alt="Latest Version"></a>
+  <a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest"><img src="https://img.shields.io/github/downloads/Thermoptic/Hide-Icons-Plus/total.svg?style=flat-square&color=8b5cf6&label=Downloads" alt="Downloads"></a>
+</p>
 
-**Hide Icons Plus** is an enhanced fork of [emp0ry/Hide-Icons](https://github.com/emp0ry/Hide-Icons) — a lightweight Windows tray app to quickly show/hide desktop icons, set a global hotkey, control auto-start, and use a custom tray icon. Runs as a **standard user** (no admin required).
+<p align="center"><em>Show, hide and automate your desktop icons - in one click.</em></p>
 
-> All credit for the original app goes to **emp0ry**. This fork adds new features on top of it (see below).
+---
+
+<p align="center">
+  <strong>Hide Icons Plus</strong> is an enhanced fork of <a href="https://github.com/emp0ry/Hide-Icons">emp0ry/Hide-Icons</a> &mdash; a lightweight Windows tray app to quickly show/hide desktop icons, set a global hotkey, control auto-start, and use a custom tray icon.<br>
+  Runs as a <strong>standard user</strong> (no admin required).
+</p>
+
+<p align="center"><em>All credit for the original app goes to <strong>emp0ry</strong>. This fork adds new features on top of it (see below).</em></p>
+
+---
 
 ## ✨ New in Hide-Icons-Plus
 
