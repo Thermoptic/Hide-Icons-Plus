@@ -38,9 +38,8 @@ const UINT WM_HIDEONEXEC_CLICK = WM_APP + 2;   // posted by the mouse hook on a 
 const UINT_PTR HIDEONEXEC_TIMER = 100;
 const wchar_t* HIDE_ON_EXEC_VALUE_NAME = L"HideOnExec";
 
-// Hide Windows: minimize all windows (like Win+D) together with showing the icons
+// Hide Windows: minimize all windows (like Win+M) together with showing the icons
 bool g_hideWindows = false;
-bool g_windowsHidden = false;          // true while we have minimized the windows ourselves
 const UINT WM_TOGGLE_REQUEST = WM_APP + 3;     // posted by the keyboard hook for the hotkey
 const wchar_t* HIDE_WINDOWS_VALUE_NAME = L"HideWindows";
 
@@ -425,45 +424,23 @@ void ToggleDesktopIcons() {
     PostMessage(defView, WM_COMMAND, 29698, 0);
 }
 
-// Same as pressing Win+D: minimizes all windows, or restores them if they were minimized by it
-static void ToggleWindowsDesktop() {
+// Same as pressing Win+M: minimizes all windows (never restores them)
+static void MinimizeAllWindows() {
     HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     bool needUninit = SUCCEEDED(hr);
-    IShellDispatch4* psd = nullptr;
+    IShellDispatch* psd = nullptr;
     if (SUCCEEDED(CoCreateInstance(CLSID_Shell, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&psd))) && psd) {
-        psd->ToggleDesktop();
+        psd->MinimizeAll();
         psd->Release();
     }
     if (needUninit) CoUninitialize();
 }
 
-// Show icons (+ minimize windows if "Hide Windows" is on), or hide icons (+ restore windows)
+// Toggle the icons; with "Hide Windows" on, every click also minimizes all windows (Win+M)
 static void ToggleAll() {
-    if (!g_hideWindows) {
-        ToggleDesktopIcons();
-        return;
-    }
-    if (AreDesktopIconsVisible()) {
-        ToggleDesktopIcons();                       // hide icons
-        if (g_windowsHidden) {                      // bring the windows back
-            ToggleWindowsDesktop();
-            g_windowsHidden = false;
-        }
-    }
-    else {
-        ToggleDesktopIcons();                       // show icons
-        ToggleWindowsDesktop();                     // minimize all windows
-        g_windowsHidden = true;
-    }
-}
-
-// Hide icons automatically (timer): also restores windows if we minimized them
-static void HideAllAuto() {
-    if (g_hideWindows && g_windowsHidden) {
-        ToggleWindowsDesktop();
-        g_windowsHidden = false;
-    }
-    if (AreDesktopIconsVisible()) ToggleDesktopIcons();
+    if (g_hideWindows)
+        MinimizeAllWindows();
+    ToggleDesktopIcons();
 }
 
 void SaveHideWindows() {
@@ -880,7 +857,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
             break;
         case 10:
             g_hideWindows = !g_hideWindows;
-            g_windowsHidden = false;
             SaveHideWindows();
             break;
         case 9:
@@ -909,15 +885,13 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
             }
             else if (GetTickCount() - g_visibleSinceTick >= g_timerSeconds * 1000) {
                 g_visibleSinceTick = 0;
-                HideAllAuto();
+                if (AreDesktopIconsVisible()) ToggleDesktopIcons();
             }
         }
         else if (wParam == HIDEONEXEC_TIMER) {
             KillTimer(hWnd, HIDEONEXEC_TIMER);
-            if (g_hideOnExec && AreDesktopIconsVisible()) {
-                g_windowsHidden = false;   // a program was just launched; don't restore the old windows over it
+            if (g_hideOnExec && AreDesktopIconsVisible())
                 ToggleDesktopIcons();
-            }
         }
         break;
 

@@ -30,15 +30,14 @@ These features are **new in the Hide-Icons-Plus version** and do not exist in th
 |---|---|---|
 | 🚀 **Hide on Exec** | Right-click tray icon → **Hide on Exec** (checkable) | When desktop icons are visible and you launch something from the desktop — by **double-clicking an icon** or pressing **Enter** on a selected one — the icons are hidden again automatically. |
 | ⏱️ **Countdown Timer** | Right-click tray icon → **Timer** | Opens a small window where you tick **Countdown Timer** and choose a number of **Seconds** (default **30**). Whenever the icons are shown, they are hidden automatically once the time runs out. |
-| 🪟 **Hide Windows** | Right-click tray icon → **Hide Windows** (checkable) | Works like **Win + D**: clicking the tray icon shows the desktop icons **and** minimizes all open windows. Click again to hide the icons and restore every window as it was. |
+| 🪟 **Hide Windows** | Right-click tray icon → **Hide Windows** (checkable) | Works like **Win + M**: every click on the tray icon minimizes all open windows, while the desktop icons are shown/hidden as usual. Windows are never restored automatically. |
 | ℹ️ **Redesigned About window** | Right-click tray icon → **About** | A clean, wide window showing the version and a one-line explanation of every menu option. |
 
 ### 🪟 Hide Windows
 - Enable it from the tray menu; a ✔ appears next to **Hide Windows** while it is active.
-- **Icons hidden → click:** icons appear and all windows are minimized (just like Win + D).
-- **Icons visible → click:** icons are hidden and your windows are restored.
+- **Every click:** all windows are minimized (just like Win + M) and the icons are toggled.
 - Also applies to your global hotkey, which behaves the same as clicking the tray icon.
-- Combines with **Timer**: when the countdown ends, icons are hidden and the windows come back.
+- Combines with **Timer**: when the countdown ends, the icons are hidden (windows are left as they are).
 - The setting is remembered between restarts.
 
 ### 🚀 Hide on Exec
@@ -69,7 +68,7 @@ The built-in auto-updater now checks **this repository's** [Releases](https://gi
 - **Auto-update** – Checks and updates on app start.
 - **Hide on Exec** *(new in Plus)* – Auto-hide icons after launching something from the desktop.
 - **Countdown Timer** *(new in Plus)* – Auto-hide icons after a configurable number of seconds.
-- **Hide Windows** *(new in Plus)* – Minimize/restore all windows together with the icons, like Win + D.
+- **Hide Windows** *(new in Plus)* – Minimize all windows on every click, like Win + M.
 - **Redesigned About window** *(new in Plus)* – Version info plus a one-line explanation of every option.
 - **No hacks** – Uses the desktop's own command (no poking SysListView32), works on Win10/11.
 
