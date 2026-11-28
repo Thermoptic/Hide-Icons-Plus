@@ -69,6 +69,7 @@ The built-in auto-updater now checks **this repository's** [Releases](https://gi
 - **Hide on Exec** *(new in Plus)* – Auto-hide icons after launching something from the desktop.
 - **Countdown Timer** *(new in Plus)* – Auto-hide icons after a configurable number of seconds.
 - **Hide Windows** *(new in Plus)* – Minimize all windows on every click, like Win + M.
+- **Re-launch = tray click** *(new in Plus)* – Running `HideIcons.exe` while it is already running toggles the icons, just like clicking the tray icon.
 - **Redesigned About window** *(new in Plus)* – Version info plus a one-line explanation of every option.
 - **No hacks** – Uses the desktop's own command (no poking SysListView32), works on Win10/11.
 

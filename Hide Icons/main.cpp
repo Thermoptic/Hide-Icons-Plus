@@ -911,15 +911,17 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
 }
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR lpCmdLine, _In_ int nCmdShow) {
+    CreateMutexA(0, FALSE, "Local\\HideIcons_TrayApp");
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        // Already running: launching the exe again acts like clicking the tray icon once
+        if (HWND running = FindWindow(L"HideIconsTrayApp", nullptr))
+            PostMessage(running, WM_TOGGLE_REQUEST, 0, 0);
+        return 0;
+    }
+
     Updater updater(WCharToString(APP_VERSION), "Thermoptic", "Hide-Icons-Plus", "HideIcons");
     if (updater.checkAndUpdate())
         return 0;
-
-    CreateMutexA(0, FALSE, "Local\\HideIcons_TrayApp");
-    if (GetLastError() == ERROR_ALREADY_EXISTS) {
-        MessageBox(NULL, L"Hide Icons is already running!", NULL, MB_ICONERROR | MB_OK);
-        return -1;
-    }
 
     g_hInstance = hInstance;
 
